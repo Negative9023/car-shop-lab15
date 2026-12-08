@@ -1,0 +1,9 @@
+body { margin: 0; min-width: 320px; background: #f3f5f8; color: #263247; }
+.toolbar { display: flex; justify-content: space-between; }
+.account { display: flex; align-items: center; gap: 12px; }
+.list-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.grid-paper { width: 100%; overflow: hidden; }
+@media (max-width: 600px) {
+  .account { gap: 4px; }
+  .list-heading { align-items: flex-start; flex-direction: column; }
+}

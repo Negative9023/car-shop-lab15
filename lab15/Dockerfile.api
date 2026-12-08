@@ -1,0 +1,11 @@
+FROM python:3.13-slim
+
+WORKDIR /app
+COPY cardatabase/sqlite_app.py ./sqlite_app.py
+
+ENV CARDB_HOST=0.0.0.0
+ENV CARDB_PORT=8001
+ENV CARDB_DATABASE=/app/data/cardb.sqlite3
+EXPOSE 8001
+
+CMD ["python", "sqlite_app.py"]

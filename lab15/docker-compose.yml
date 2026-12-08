@@ -1,0 +1,27 @@
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: lab15/Dockerfile.api
+    environment:
+      CARDB_HOST: 0.0.0.0
+      CARDB_PORT: 8001
+      CARDB_DATABASE: /app/data/cardb.sqlite3
+      CARDB_JWT_SECRET: ${CARDB_JWT_SECRET:-lab15-local-development-only}
+      CARDB_ALLOWED_ORIGINS: ${CARDB_ALLOWED_ORIGINS:-}
+    ports:
+      - "127.0.0.1:${CARDB_API_PORT:-8001}:8001"
+    volumes:
+      - ${CARDB_DATA_PATH:-car_database}:/app/data
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      - api
+    ports:
+      - "${WEB_PORT:-5182}:80"
+
+volumes:
+  car_database:
